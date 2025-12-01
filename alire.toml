@@ -23,7 +23,7 @@ A formally verified mathematical library written in SPARK/Ada, providing common 
 
 | Function | Description | Complexity |
 |----------|-------------|------------|
-| `Sqrt` | Integer square root (floor of √N) | O(log N) |
+| `Sqrt` | Integer square root (floor of sqrt N) | O(log N) |
 | `Power` | Exponentiation with overflow protection | O(Exp) |
 | `GCD` | Greatest common divisor (Euclidean algorithm) | O(log min(A,B)) |
 | `Max` | Maximum of two values | O(1) |
@@ -45,12 +45,12 @@ The goal is to provide SPARK-verified equivalents of `Ada.Numerics.Generic_Eleme
 
 | Category | Functions | Status |
 |----------|-----------|--------|
-| **Basic** | `Sqrt` | ✅ Implemented |
-| **Exponential** | `Log`, `Log(Base)`, `Exp`, `**` | ⬚ Planned |
-| **Trigonometric** | `Sin`, `Cos`, `Tan`, `Cot` | ⬚ Planned |
-| **Inverse Trig** | `Arcsin`, `Arccos`, `Arctan`, `Arccot` | ⬚ Planned |
-| **Hyperbolic** | `Sinh`, `Cosh`, `Tanh`, `Coth` | ⬚ Planned |
-| **Inverse Hyperbolic** | `Arcsinh`, `Arccosh`, `Arctanh`, `Arccoth` | ⬚ Planned |
+| **Basic** | `Sqrt` | Implemented |
+| **Exponential** | `Log`, `Log(Base)`, `Exp`, `**` | Planned |
+| **Trigonometric** | `Sin`, `Cos`, `Tan`, `Cot` | Planned |
+| **Inverse Trig** | `Arcsin`, `Arccos`, `Arctan`, `Arccot` | Planned |
+| **Hyperbolic** | `Sinh`, `Cosh`, `Tanh`, `Coth` | Planned |
+| **Inverse Hyperbolic** | `Arcsinh`, `Arccosh`, `Arctanh`, `Arccoth` | Planned |
 
 ### Implementation Notes
 
@@ -106,8 +106,8 @@ procedure Example is
    Result : Voltage;
 begin
    --  Square root (approximation within 'Small)
-   Result := Voltage_Math.Sqrt (4.0);   --  Returns ≈ 2.0
-   Result := Voltage_Math.Sqrt (2.0);   --  Returns ≈ 1.414
+   Result := Voltage_Math.Sqrt (4.0);   --  Returns ~= 2.0
+   Result := Voltage_Math.Sqrt (2.0);   --  Returns ~= 1.414
    
    --  Max and Min
    Result := Voltage_Math.Max (3.5, 2.1);  --  Returns 3.5
@@ -138,9 +138,9 @@ SPARK defines five proof levels:
 
 | Package | Level |
 |---------|-------|
-| `Spark_Math.Numerics_Core` | 🥇 Gold |
-| `Spark_Math.Integer` | 🥇 Gold |
-| `Spark_Math.Fixed` | 🥇 Gold |
+| `Spark_Math.Numerics_Core` | Gold |
+| `Spark_Math.Integer` | Gold |
+| `Spark_Math.Fixed` | Gold |
 
 ## Contributing
 
